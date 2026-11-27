@@ -5,7 +5,8 @@ import usersRouter from './api/users';
 import './db';
 import cors from 'cors';
 import authenticate from './authenticate';
-                   
+import placesRouter from './api/places';
+
 
 
 dotenv.config();
@@ -29,7 +30,7 @@ app.use(cors());
 
 app.use('/api/tasks', authenticate, tasksRouter);
 app.use('/api/users', usersRouter);
-
+app.use('/api/places', authenticate, placesRouter);
 
 app.use(errHandler);
 
