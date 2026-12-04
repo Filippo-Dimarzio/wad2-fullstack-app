@@ -3,7 +3,7 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 
 
-const AddTaskForm = (props) => {
+const PlaceForm = (props) => {
   return (
     <Box
   component="form"
@@ -16,8 +16,9 @@ const AddTaskForm = (props) => {
     <TextField
       required
       id="outlined-required"
-      name="title"
-      label="Task Title"
+      name="name"
+      label="Place Name"
+      value={props.form.name}
       slotProps={{ inputLabel: { shrink: true } }}
       onChange={(event) => props.change(event)}
     />
@@ -26,19 +27,35 @@ const AddTaskForm = (props) => {
   <div>
     <TextField
       required
-      name="deadline"
-      label="Deadline"
+      name="location"
+      label="Location"
+      value={props.form.location}
       slotProps={{ inputLabel: { shrink: true } }}
-      type="date"
       onChange={(event) => props.change(event)}
     />
   </div>
 
+  <Box sx={{ m: 1 }}>
+    <label>
+      Type:
+      <select name="type" value={props.form.type} onChange={(event) => props.change(event)}>
+        <option value="City">City</option>
+        <option value="Beach">Beach</option>
+        <option value="Mountain">Mountain</option>
+        <option value="Countryside">Countryside</option>
+        <option value="Landmark">Landmark</option>
+        <option value="Restaurant">Restaurant</option>
+        <option value="Other">Other</option>
+      </select>
+    </label>
+  </Box>
+
   <div>
     <TextField
-      name="description"
+      name="notes"
       id="outlined-multiline-static"
-      label="Task Details"
+      label="Notes"
+      value={props.form.notes}
       slotProps={{ inputLabel: { shrink: true } }}
       multiline
       rows={4}
@@ -57,7 +74,7 @@ const AddTaskForm = (props) => {
         width: '95%'
       }}
     >
-      Add Task
+      {props.form._id ? "Save Changes" : "Add Place"}
     </Button>
   </div>
 </Box>
@@ -65,4 +82,4 @@ const AddTaskForm = (props) => {
   );
 };
 
-export default AddTaskForm;
+export default PlaceForm;
