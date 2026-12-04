@@ -20,9 +20,9 @@ export const signup = async (username, password) => {
     return response.json();
 };
 
-export const getTasks = async () => {
+export const getPlaces = async () => {
     const response = await fetch(
-        `http://localhost:8080/api/tasks`, {
+        `http://localhost:8080/api/places`, {
         headers: {
             'Authorization': window.localStorage.getItem('token')
         }
@@ -31,9 +31,9 @@ export const getTasks = async () => {
     return response.json();
 };
 
-export const addTask = async(data) => {
+export const addPlace = async(data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks`,
+        `http://localhost:8080/api/places`,
         {
             method: 'POST',
             headers: {
@@ -46,9 +46,9 @@ export const addTask = async(data) => {
     return res.json();
 };
 
-export const deleteTask = async (id) => {
+export const deletePlace = async (id) => {
     const res = fetch(
-        `http://localhost:8080/api/tasks/${id}`,
+        `http://localhost:8080/api/places/${id}`,
         {
             method: 'DELETE',
             headers: {
@@ -59,9 +59,9 @@ export const deleteTask = async (id) => {
     return res;
 };
 
-export const updateTask = async (data) => {
+export const updatePlace = async (data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks/${data._id}`,
+        `http://localhost:8080/api/places/${data._id}`,
         {
             method: 'PUT',
             headers: {
