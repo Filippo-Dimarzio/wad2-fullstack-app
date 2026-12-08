@@ -12,7 +12,7 @@ const Place = (props) => {
       <Card sx={{ height: '100%', borderRadius: 3, boxShadow: 3, bgcolor: props.visited ? '#e8f5e9' : '#fff' }}>
         <CardHeader title={props.name} sx={{ bgcolor: '#e3f2fd', textAlign: 'center' }} />
         <CardContent>
-          <Stack direction="row" spacing={1} justifyContent="space-between" sx={{ mb: 2 }}>
+          <Stack direction="row" spacing={1} sx={{ mb: 2, justifyContent: 'space-between' }}>
             <Chip label={props.type} color="primary" size="small" />
             <Chip label={props.visited ? 'Visited' : 'Not visited'} color={props.visited ? 'success' : 'default'} size="small" />
           </Stack>
