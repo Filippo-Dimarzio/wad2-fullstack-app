@@ -1,8 +1,10 @@
 import { Box, Button, Card, CardActions, CardContent, CardHeader, Chip, Grid, Stack } from '@mui/material';
+import { Link } from 'react-router';
 import CheckCircle from '@mui/icons-material/CheckCircle';
 import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
 import LocationOn from '@mui/icons-material/LocationOn';
+import Visibility from '@mui/icons-material/Visibility';
 
 const Place = (props) => {
   return (
@@ -19,6 +21,9 @@ const Place = (props) => {
         </CardContent>
         <CardActions sx={{ justifyContent: 'space-between', px: 2, pb: 2 }}>
           <Button variant="contained" color="success" size="small" startIcon={<CheckCircle />} onClick={props.markVisited}>Visited</Button>
+          <Link to={`/places/${props.id}`}>
+            <Button variant="contained" color="info" size="small" startIcon={<Visibility />}>View</Button>
+          </Link>
           <Button variant="contained" color="primary" size="small" startIcon={<Edit />} onClick={props.editPlace}>Edit</Button>
           <Button variant="contained" color="error" size="small" startIcon={<Delete />} onClick={props.deletePlace}>Delete</Button>
         </CardActions>

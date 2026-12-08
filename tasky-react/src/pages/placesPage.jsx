@@ -101,6 +101,7 @@ function PlacesPage() {
         >
           {placeState.places.map((place, index) => (
             <Place
+              id={place._id}
               name={place.name}
               location={place.location}
               type={place.type}

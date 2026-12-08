@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import LoginPage from "./pages/loginPage";
 import SignupPage from "./pages/signupPage";
 import PlacesPage from "./pages/placesPage";
+import PlaceDetailsPage from "./pages/placeDetailsPage";
 import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
@@ -22,6 +23,7 @@ const App = () => {
           <Route path="/profile" element={< ProfilePage />} />
           <Route element={<ProtectedRoutes />}>
             <Route path="/places" element={< PlacesPage />} />
+            <Route path="/places/:id" element={< PlaceDetailsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
