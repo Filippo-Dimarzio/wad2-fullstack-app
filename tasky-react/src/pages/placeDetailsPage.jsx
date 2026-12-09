@@ -1,26 +1,27 @@
-import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
+import { useQuery } from '@tanstack/react-query';
 import { getPlace } from "../api/tasky-api";
+import Spinner from '../components/Spinner';
 import { Container, Typography, Chip, Stack, Button, Alert } from "@mui/material";
 import LocationOn from '@mui/icons-material/LocationOn';
 
 const PlaceDetailsPage = () => {
   const { id } = useParams();
-  const [place, setPlace] = useState(null);
 
-  useEffect(() => {
-    getPlace(id).then(place => {
-      setPlace(place);
-    });
-  }, [id]);
+  const { data: place, error, isPending, isError } = useQuery({
+    queryKey: ['place', { id: id }],
+    queryFn: getPlace,
+  });
+
+  if (isPending) {
+    return <Spinner />;
+  }
 
   return (
     <Container maxWidth="sm" sx={{ textAlign: 'center' }}>
-      {!place && <h2>Waiting for API data</h2>}
+      {isError && <Alert severity="error">{error.message}</Alert>}
 
-      {place && place.msg && <Alert severity="error">{place.msg}</Alert>}
-
-      {place && place.name && (
+      {!isError && (
         <>
           <Typography variant="h4" sx={{ mb: 2 }}>
             {place.name}

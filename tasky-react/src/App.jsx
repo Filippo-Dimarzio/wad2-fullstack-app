@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router";
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
 import LoginPage from "./pages/loginPage";
 import SignupPage from "./pages/signupPage";
 import PlacesPage from "./pages/placesPage";
@@ -10,25 +11,29 @@ import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
 import './App.css';
 
+const queryClient = new QueryClient();
+
 const App = () => {
   return (
-    <BrowserRouter>
-      <AuthContextProvider>
-        <Header />
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <AuthContextProvider>
+          <Header />
 
-        <Routes>
-          <Route path="/" element={< StartPage />} />
-          <Route path="/login" element={< LoginPage />} />
-          <Route path="/signup" element={< SignupPage />} />
-          <Route path="/profile" element={< ProfilePage />} />
-          <Route element={<ProtectedRoutes />}>
-            <Route path="/places" element={< PlacesPage />} />
-            <Route path="/places/:id" element={< PlaceDetailsPage />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-      </AuthContextProvider>
-    </BrowserRouter>
+          <Routes>
+            <Route path="/" element={< StartPage />} />
+            <Route path="/login" element={< LoginPage />} />
+            <Route path="/signup" element={< SignupPage />} />
+            <Route path="/profile" element={< ProfilePage />} />
+            <Route element={<ProtectedRoutes />}>
+              <Route path="/places" element={< PlacesPage />} />
+              <Route path="/places/:id" element={< PlaceDetailsPage />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </AuthContextProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
   );
 };
 

@@ -31,15 +31,26 @@ export const getPlaces = async () => {
     return response.json();
 };
 
-export const getPlace = async (id) => {
-    const response = await fetch(
+export const getPlace = (args) => {
+    const [, idPart] = args.queryKey;
+    const { id } = idPart;
+    return fetch(
         `http://localhost:8080/api/places/${id}`, {
         headers: {
             'Authorization': window.localStorage.getItem('token')
         }
     }
-    )
-    return response.json();
+    ).then((response) => {
+        if (!response.ok) {
+            return response.json().then((error) => {
+                throw new Error(error.msg || "Something went wrong");
+            });
+        }
+        return response.json();
+    })
+    .catch((error) => {
+        throw error
+    });
 };
 
 export const addPlace = async(data) => {
