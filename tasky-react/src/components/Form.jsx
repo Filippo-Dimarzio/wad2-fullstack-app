@@ -1,7 +1,9 @@
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
+import MenuItem from '@mui/material/MenuItem';
 
+const types = ["City", "Beach", "Mountain", "Countryside", "Landmark", "Restaurant", "Other"];
 
 const PlaceForm = (props) => {
   return (
@@ -35,20 +37,22 @@ const PlaceForm = (props) => {
     />
   </div>
 
-  <Box sx={{ m: 1 }}>
-    <label>
-      Type:
-      <select name="type" value={props.form.type} onChange={(event) => props.change(event)}>
-        <option value="City">City</option>
-        <option value="Beach">Beach</option>
-        <option value="Mountain">Mountain</option>
-        <option value="Countryside">Countryside</option>
-        <option value="Landmark">Landmark</option>
-        <option value="Restaurant">Restaurant</option>
-        <option value="Other">Other</option>
-      </select>
-    </label>
-  </Box>
+  <div>
+    <TextField
+      select
+      name="type"
+      label="Type"
+      value={props.form.type}
+      slotProps={{ inputLabel: { shrink: true } }}
+      onChange={(event) => props.change(event)}
+    >
+      {types.map((type) => (
+        <MenuItem key={type} value={type}>
+          {type}
+        </MenuItem>
+      ))}
+    </TextField>
+  </div>
 
   <div>
     <TextField
