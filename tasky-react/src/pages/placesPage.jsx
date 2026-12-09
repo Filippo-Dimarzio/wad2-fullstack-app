@@ -1,17 +1,29 @@
 import Place from '../assets/components/Place';
 import PlaceForm from '../components/Form';
+import FilterPlaces from '../components/FilterPlaces';
+import Spinner from '../components/Spinner';
 import { useState, useEffect } from 'react';
 import { getPlaces, addPlace, deletePlace, updatePlace } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
+import Alert from '@mui/material/Alert';
+import Typography from '@mui/material/Typography';
 
 function PlacesPage() {
 
   const [placeState, setPlaceState] = useState({ places: [] });
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [typeFilter, setTypeFilter] = useState("All");
+  const [visitedFilter, setVisitedFilter] = useState("All");
 
   useEffect(() => {
     getPlaces().then(places => {
       setPlaceState({ places: places });
+      setLoading(false);
+    }).catch(() => {
+      setErrorMessage("Unable to load your places. Please try again.");
+      setLoading(false);
     });
   }, []);
 
@@ -23,23 +35,19 @@ function PlacesPage() {
   });
 
 
-  const visitedHandler = (placeIndex) => {
-    const places = [...placeState.places];
-    places[placeIndex].visited = !places[placeIndex].visited;
-    updatePlace(places[placeIndex]);
+  const visitedHandler = (place) => {
+    place.visited = !place.visited;
+    updatePlace(place);
+    setPlaceState({ places: [...placeState.places] });
+  }
+
+  const deleteHandler = (place) => {
+    const places = placeState.places.filter((p) => p._id !== place._id);
+    deletePlace(place._id);
     setPlaceState({ places });
   }
 
-  const deleteHandler = (placeIndex) => {
-    const places = [...placeState.places];
-    const id = places[placeIndex]._id;
-    places.splice(placeIndex, 1);
-    deletePlace(id);
-    setPlaceState({ places });
-  }
-
-  const editHandler = (placeIndex) => {
-    const place = placeState.places[placeIndex];
+  const editHandler = (place) => {
     setFormState({
       _id: place._id,
       name: place.name,
@@ -48,6 +56,11 @@ function PlacesPage() {
       notes: place.notes ?? ""
     });
   }
+
+  const filterChangeHandler = (type, value) => {
+    if (type === "type") setTypeFilter(value);
+    else setVisitedFilter(value);
+  };
 
   const formChangeHandler = (event) => {
     let form = { ...formState };
@@ -89,9 +102,37 @@ function PlacesPage() {
     });
   }
 
+  if (loading) {
+    return <Spinner />;
+  }
+
+  if (errorMessage) {
+    return <Alert severity="error">{errorMessage}</Alert>;
+  }
+
+  const displayedPlaces = placeState.places
+    .filter((p) => {
+      return typeFilter !== "All" ? p.type === typeFilter : true;
+    })
+    .filter((p) => {
+      if (visitedFilter === "Visited") return p.visited;
+      if (visitedFilter === "Not visited") return !p.visited;
+      return true;
+    });
+
   return (
     <>
       <Container maxWidth="md" component="main">
+        <FilterPlaces
+          onUserInput={filterChangeHandler}
+          typeFilter={typeFilter}
+          visitedFilter={visitedFilter}
+        />
+
+        {displayedPlaces.length === 0 && (
+          <Typography sx={{ textAlign: 'center' }}>No places to show.</Typography>
+        )}
+
         <Grid
           container
           spacing={5}
@@ -99,7 +140,7 @@ function PlacesPage() {
             justifyContent: "center"
           }}
         >
-          {placeState.places.map((place, index) => (
+          {displayedPlaces.map((place) => (
             <Place
               id={place._id}
               name={place.name}
@@ -108,9 +149,9 @@ function PlacesPage() {
               notes={place.notes}
               visited={place.visited}
               key={place._id}
-              markVisited={() => visitedHandler(index)}
-              editPlace={() => editHandler(index)}
-              deletePlace={() => deleteHandler(index)}
+              markVisited={() => visitedHandler(place)}
+              editPlace={() => editHandler(place)}
+              deletePlace={() => deleteHandler(place)}
             />
           ))}
         </Grid>
