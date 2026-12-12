@@ -71,14 +71,14 @@ const PlaceForm = (props) => {
     <Button
       type="submit"
       variant="contained"
-      color="primary"
+      color={props.added ? "success" : "primary"}
       sx={{
         m: 1,
         p: 1,
         width: '95%'
       }}
     >
-      {props.form._id ? "Save Changes" : "Add Place"}
+      {props.added ? "Place added!" : props.form._id ? "Save Changes" : "Add Place"}
     </Button>
   </div>
 </Box>

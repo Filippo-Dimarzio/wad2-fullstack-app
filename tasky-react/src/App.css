@@ -2,6 +2,53 @@ body {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+  background-color: #dcedc8;
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: #5d4037;
+}
+
+.MuiButton-contained.MuiButton-colorPrimary,
+.MuiButton-contained.MuiButton-colorInfo {
+  background-color: #8d6e63 !important;
+}
+
+.MuiButton-contained.MuiButton-colorPrimary:hover,
+.MuiButton-contained.MuiButton-colorInfo:hover {
+  background-color: #6d4c41 !important;
+}
+
+.MuiChip-colorPrimary {
+  background-color: #8d6e63 !important;
+}
+
+.MuiOutlinedInput-root {
+  background-color: #f5e6d3;
+}
+
+.MuiMenu-paper {
+  background-color: #f5e6d3 !important;
+  color: #5d4037;
+}
+
+.MuiMenuItem-root:hover {
+  background-color: #ead6bf !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+  background-color: #e0c9ad !important;
+  font-weight: bold;
+}
+
+.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #8d6e63 !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: #8d6e63 !important;
 }
 /*
 h1 {

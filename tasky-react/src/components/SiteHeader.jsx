@@ -3,12 +3,22 @@ import { useNavigate, Link } from "react-router";
 import { AuthContext } from "../contexts/authContext";
 import { AppBar, Toolbar, Box, Typography, Button } from "@mui/material";
 
+const navButton = {
+  bgcolor: "#ffffff",
+  color: "#5d4037",
+  fontWeight: "bold",
+  borderRadius: 2,
+  px: 2,
+  boxShadow: "0 3px 0 #5d4037",
+  "&:hover": { bgcolor: "#efebe9" },
+};
+
 const Header = () => {
   const context = useContext(AuthContext);
   const navigate = useNavigate();
 
   return (
-    <AppBar position="static" elevation={0} sx={{ bgcolor: "#4f4f4f", mb: '1em'}}>
+    <AppBar position="static" elevation={0} sx={{ bgcolor: "#8d6e63", color: "#ffffff" }}>
       <Toolbar sx={{ justifyContent: "space-between" }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
           <Typography
@@ -20,22 +30,22 @@ const Header = () => {
             Travel Places
           </Typography>
 
-          <Box component="nav" sx={{ display: "flex", gap: 3 }}>
+          <Box component="nav" sx={{ display: "flex", gap: 2 }}>
             {context.isAuthenticated ? (
               <>
-                <Button color="inherit" component={Link} to="/places">
+                <Button component={Link} to="/places" sx={{ ...navButton }}>
                   Places
                 </Button>
-                <Button color="inherit" component={Link} to="/profile">
+                <Button component={Link} to="/profile" sx={{ ...navButton }}>
                   Profile
                 </Button>
               </>
             ) : (
               <>
-                <Button color="inherit" component={Link} to="/login">
+                <Button component={Link} to="/login" sx={{ ...navButton }}>
                   Login
                 </Button>
-                <Button color="inherit" component={Link} to="/signup">
+                <Button component={Link} to="/signup" sx={{ ...navButton }}>
                   Signup
                 </Button>
               </>
@@ -46,23 +56,15 @@ const Header = () => {
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           {context.isAuthenticated ? (
             <>
-              <Typography>Welcome {context.userName}!</Typography>
-              <Button
-                color="inherit"
-                variant="outlined"
-                onClick={() => context.signout()}
-              >
+              <Typography sx={{ fontWeight: "bold" }}>Welcome {context.userName}!</Typography>
+              <Button sx={{ ...navButton }} onClick={() => context.signout()}>
                 Sign out
               </Button>
             </>
           ) : (
             <>
-              <Typography>You are not logged in</Typography>
-              <Button
-                color="inherit"
-                variant="outlined"
-                onClick={() => navigate("/login")}
-              >
+              <Typography sx={{ fontWeight: "bold" }}>You are not logged in</Typography>
+              <Button sx={{ ...navButton }} onClick={() => navigate("/login")}>
                 Login
               </Button>
             </>

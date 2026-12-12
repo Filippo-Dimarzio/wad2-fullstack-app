@@ -16,6 +16,7 @@ function PlacesPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
   const [visitedFilter, setVisitedFilter] = useState("All");
+  const [added, setAdded] = useState(false);
 
   useEffect(() => {
     getPlaces().then(places => {
@@ -91,6 +92,8 @@ function PlacesPage() {
       await updatePlace(form);
     } else {
       await addPlace(form);
+      setAdded(true);
+      setTimeout(() => setAdded(false), 2000);
     }
     const places = await getPlaces();
     setPlaceState({ places: places });
@@ -170,6 +173,7 @@ function PlacesPage() {
         }}>
           <PlaceForm
             form={formState}
+            added={added}
             submit={formSubmitHandler}
             change={formChangeHandler}
           />

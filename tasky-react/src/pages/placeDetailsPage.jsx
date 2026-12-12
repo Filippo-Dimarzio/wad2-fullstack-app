@@ -28,8 +28,12 @@ const PlaceDetailsPage = () => {
           </Typography>
           <Stack direction="row" spacing={1} sx={{ mb: 2, justifyContent: 'center' }}>
             <Chip label={place.type} color="primary" />
-            <Chip label={place.visited ? 'Visited' : 'Not visited'} color={place.visited ? 'success' : 'default'} />
-            <Chip icon={<LocationOn />} label={place.location} variant="outlined" />
+            <Chip
+              label={place.visited ? 'Visited' : 'Not visited'}
+              color={place.visited ? 'success' : 'default'}
+              sx={place.visited ? { fontWeight: 'bold' } : { bgcolor: '#ffffff', color: '#5d4037', fontWeight: 'bold' }}
+            />
+            <Chip icon={<LocationOn />} label={place.location} sx={{ bgcolor: '#f5e6d3', color: '#5d4037' }} />
           </Stack>
           {place.notes && <Typography sx={{ fontStyle: 'italic' }}>{place.notes}</Typography>}
         </>
